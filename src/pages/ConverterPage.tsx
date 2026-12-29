@@ -37,6 +37,8 @@ const faqs: Record<ToolId, { q: string; a: string }[]> = {
     { q: '¿Hay límite de imágenes que puedo subir?', a: `Puedes subir hasta ${MAX_FILES_IMAGES} imágenes por conversión, de hasta ${MAX_FILE_SIZE_MB} MB cada una. Ten en cuenta que imágenes muy grandes pueden ralentizar el proceso ya que todo se ejecuta en tu navegador.` },
     { q: '¿Mis imágenes se suben a algún servidor?', a: 'No. Todo el procesamiento ocurre localmente en tu dispositivo. Tus imágenes nunca abandonan tu navegador.' },
     { q: '¿Puedo cambiar el orden de las imágenes?', a: 'Sí, una vez que subes las imágenes aparecen miniaturas con botones para reordenarlas antes de convertir.' },
+    { q: '¿Qué tamaño de página me conviene elegir?', a: 'Para documentos que se van a imprimir, elige A4 o Carta según el papel que uses en tu país. Para capturas de pantalla o fotos que solo se van a ver en pantalla, «Original» evita los márgenes blancos, porque cada página toma el tamaño de su imagen.' },
+    { q: '¿Por qué el PDF pesa tanto como mis fotos?', a: 'Porque las imágenes se insertan sin reducir su resolución. Si necesitas un PDF más liviano, reduce el tamaño de las fotos antes de convertirlas.' },
   ],
   'html-to-pdf': [
     { q: '¿Puedo subir un archivo en vez de pegar el código?', a: 'Sí. Puedes subir directamente un archivo .html o .htm desde tu dispositivo, o pegar el código a mano — las dos opciones usan el mismo proceso de conversión y la misma vista previa.' },
@@ -62,12 +64,17 @@ const faqs: Record<ToolId, { q: string; a: string }[]> = {
     { q: '¿Puedo cambiar el orden de los PDFs antes de unirlos?', a: 'Sí, puedes reordenarlos con los botones de subir y bajar antes de hacer clic en Unir.' },
     { q: '¿Se conservan las páginas originales de cada PDF?', a: 'Sí, todas las páginas de todos los PDFs se incluyen en el documento final en el orden que hayas definido.' },
     { q: '¿Mis PDFs se suben a algún servidor?', a: 'No. Todo el proceso ocurre en tu dispositivo. Nadie más tiene acceso a tus archivos.' },
+    { q: '¿Se conservan los enlaces, los marcadores y los formularios?', a: 'Los enlaces a páginas web se conservan. Los marcadores (el índice lateral del lector) no pasan al documento unido, y los campos de formulario pueden dejar de ser editables. Si un PDF tiene un formulario, complétalo y guárdalo con «Imprimir» → «Guardar como PDF» antes de unirlo.' },
+    { q: '¿Puedo unir PDFs con páginas de distinto tamaño u orientación?', a: 'Sí. Cada página mantiene su tamaño y su orientación originales, así que puedes mezclar hojas A4, Carta y páginas horizontales en el mismo archivo.' },
+    { q: '¿Puedo unir PDFs desde el celular?', a: 'Sí, funciona en el navegador del celular sin instalar nada: toca la zona de carga y elige los archivos. Si son muchos o muy pesados, conviene hacerlo en una computadora, porque el proceso usa la memoria del dispositivo.' },
   ],
   'pdf-to-text': [
     { q: '¿Funciona con PDFs escaneados?', a: 'No. Esta herramienta extrae texto digital. Los PDFs generados a partir de imágenes escaneadas no contienen texto seleccionable, por lo que el resultado estará vacío.' },
     { q: '¿Puedo extraer solo algunas páginas?', a: 'Sí, puedes indicar desde qué página hasta qué página quieres extraer el texto.' },
     { q: '¿En qué formato se descarga el texto?', a: 'El texto se descarga como un archivo .txt con marcadores de página.' },
     { q: '¿Se conserva el formato del texto (tablas, columnas)?', a: 'El texto se extrae de forma lineal. Tablas y columnas pueden no conservar su estructura visual original.' },
+    { q: '¿Qué tamaño máximo puede tener el PDF?', a: `Hasta ${MAX_FILE_SIZE_MB} MB, y se procesa un PDF por vez. No hay un límite fijo de páginas.` },
+    { q: '¿Funciona con PDFs protegidos con contraseña?', a: 'No. Si el PDF pide una contraseña para abrirse, primero tienes que guardar una copia sin protección.' },
   ],
 };
 
@@ -126,6 +133,15 @@ const extraContent: Record<ToolId, ContentSection[]> = {
         `Puedes unir hasta ${MAX_FILES_MERGE} PDFs de hasta ${MAX_FILE_SIZE_MB} MB cada uno. Como todo ocurre en tu dispositivo, con archivos muy pesados la velocidad depende de la memoria de tu computadora o teléfono. Los PDFs protegidos con contraseña no se pueden unir: quita la protección antes de subirlos.`,
       ],
     },
+    {
+      title: 'Qué hacer si un PDF no se deja unir',
+      items: [
+        'Tiene contraseña: si la conoces, abre el PDF en Chrome o Edge, escríbela, pulsa Ctrl+P (Cmd+P en Mac) y elige «Guardar como PDF». La copia queda sin contraseña y ya se puede unir, siempre que el documento permita imprimirse.',
+        `Pesa más de ${MAX_FILE_SIZE_MB} MB: divídelo con ese mismo menú de impresión, indicando un rango de páginas (por ejemplo, 1-50 y después 51-100), y une las partes en orden. También puedes reducir su peso antes.`,
+        'Aparece como dañado: ábrelo en el navegador y guárdalo de nuevo como PDF. Si tampoco abre ahí, pide que te lo envíen otra vez, porque la descarga pudo quedar incompleta.',
+      ],
+      guide: { slug: 'como-reducir-el-peso-de-un-pdf', label: 'Guía: cómo reducir el peso de un PDF' },
+    },
   ],
   'images-to-pdf': [
     {
@@ -152,6 +168,16 @@ const extraContent: Record<ToolId, ContentSection[]> = {
         'Cada imagen se escala para entrar completa en la página, centrada, sin deformarse ni recortarse. Las fotos se insertan sin pérdida de calidad, sin volver a comprimirlas con pérdida.',
         `Solo se admiten JPG y PNG. Otros formatos, como WEBP, GIF o las fotos HEIC del iPhone, hay que convertirlos antes a JPG. Puedes subir hasta ${MAX_FILES_IMAGES} imágenes de hasta ${MAX_FILE_SIZE_MB} MB cada una.`,
       ],
+    },
+    {
+      title: 'Cómo pasar fotos HEIC del iPhone a JPG',
+      paragraphs: ['El iPhone guarda las fotos en HEIC para ahorrar espacio. Si la herramienta no acepta las tuyas, conviértelas primero:'],
+      items: [
+        'En el iPhone, con fotos que ya tienes: guárdalas en la app Archivos, mantén el dedo sobre una, toca «Acciones rápidas» → «Convertir imagen» y elige JPEG.',
+        'En una Mac: abre la foto con Vista Previa, ve a «Archivo» → «Exportar» y elige JPEG.',
+        'Para las próximas fotos: en los ajustes de la cámara del iPhone, entra en «Formatos» y elige «Más compatible». Desde ese momento se guardan en JPG.',
+      ],
+      guide: { slug: 'como-pasar-fotos-del-celular-a-pdf', label: 'Guía: cómo pasar fotos del celular a un PDF' },
     },
   ],
   'pdf-to-images': [
@@ -207,6 +233,14 @@ const extraContent: Record<ToolId, ContentSection[]> = {
         'El texto se lee directamente de la capa digital del PDF con PDF.js, en tu navegador: el archivo no se sube a ningún servidor.',
         'El resultado es texto plano, con un separador «--- Página N ---» al comienzo de cada página. El formato se pierde: negritas, tablas y columnas se convierten en texto corrido.',
         'No incluye reconocimiento óptico de caracteres (OCR): si el PDF es un escaneo o una foto, no tiene texto digital y el resultado va a salir vacío. Una forma rápida de saberlo: si en tu lector de PDF no puedes seleccionar el texto con el mouse, esta herramienta tampoco va a poder extraerlo.',
+      ],
+    },
+    {
+      title: 'Ejemplo: cómo queda el texto de una factura',
+      paragraphs: [
+        'Imagina una factura con un encabezado y una tabla de dos columnas, «Concepto» e «Importe». En el PDF ves la tabla ordenada; en el .txt, el mismo contenido queda en una sola línea:',
+        '«Factura 0042 Fecha: 3 de marzo Concepto Importe Diseño web 300 Dominio 15 Total 315»',
+        'Están todas las palabras y cifras, pero no las columnas. Para citar, buscar o traducir es suficiente. Si necesitas la tabla en una hoja de cálculo, vas a tener que volver a separar los datos a mano.',
       ],
     },
   ],
