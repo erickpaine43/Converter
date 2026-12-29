@@ -10,7 +10,7 @@ const guide: Guide = {
   h1: 'Me enviaron un archivo HTML: cómo abrirlo y pasarlo a PDF',
   summary: 'Qué es un archivo .html, por qué no se abre en un lector de PDF y cómo convertirlo en un PDF con sus imágenes.',
   published: '2026-09-30',
-  updated: '2026-09-30',
+  updated: '2026-12-29',
   intro: [
     'Alguien te manda "el documento" y resulta que es un archivo terminado en .html. El lector de PDF no lo abre, la app de documentos del celular no lo reconoce y, si lo abres, a veces faltan las imágenes. No está roto: es una página web guardada como archivo.',
   ],
@@ -51,6 +51,21 @@ const guide: Guide = {
         'Selecciona el archivo .html y, si las tienes, también sus imágenes (con Ctrl+clic eliges varios archivos a la vez). La herramienta conecta cada imagen con su lugar en el documento por el nombre del archivo.',
         'Elige el tamaño de página y revisa la vista previa.',
         'Haz clic en «Convertir a PDF» y descarga el resultado.',
+      ],
+      tool: 'html-to-pdf',
+    },
+    {
+      title: 'Qué opción te conviene',
+      items: [
+        'Estás en una computadora y el documento se ve bien en el navegador: imprimir a PDF es lo más rápido.',
+        'Estás en el celular, o tienes las imágenes en archivos aparte: usa la herramienta HTML a PDF.',
+        'El documento depende de estilos externos o de JavaScript: imprime desde el navegador, que sí los carga.',
+      ],
+    },
+    {
+      title: '¿Es seguro abrir un .html que te enviaron?',
+      paragraphs: [
+        'Un archivo .html puede contener código y se usa a veces para imitar páginas de inicio de sesión. Si no esperabas el archivo, confirma con quien te lo envió antes de abrirlo. Y si al abrirlo te pide una contraseña o los datos de una tarjeta, ciérralo sin escribir nada: un documento normal no los necesita.',
       ],
     },
     {
