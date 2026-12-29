@@ -8,6 +8,10 @@ export interface ContentSection {
   /** Unordered list (<ul>), after the paragraphs. */
   items?: string[];
   paragraphs?: string[];
+  /** Tool linked at the end of the section. */
+  tool?: ToolId;
+  /** Guide linked at the end of the section (slug from GUIDES). */
+  guide?: { slug: string; label: string };
 }
 
 export interface Guide {

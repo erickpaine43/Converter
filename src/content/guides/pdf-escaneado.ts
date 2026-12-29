@@ -9,7 +9,7 @@ const guide: Guide = {
   h1: 'Qué hacer si un PDF está escaneado',
   summary: 'Cómo saber si un PDF es un escaneo, por qué no se puede copiar su texto y qué herramientas de OCR usar para recuperarlo.',
   published: '2026-09-30',
-  updated: '2026-09-30',
+  updated: '2026-12-29',
   intro: [
     'Abres un PDF, intentas copiar un párrafo y no se selecciona nada. O usas la búsqueda del lector y no encuentra una palabra que estás viendo en pantalla. En casi todos los casos la explicación es la misma: el PDF es un escaneo.',
     'Un PDF escaneado no contiene texto, sino fotos de las páginas. Para la computadora es lo mismo que una imagen: puede mostrarla, pero no sabe qué letras hay dibujadas en ella.',
@@ -39,6 +39,13 @@ const guide: Guide = {
       ],
     },
     {
+      title: 'Antes de subir un documento con datos personales',
+      paragraphs: [
+        'Al usar Google Drive, el PDF se sube a los servidores de Google y queda guardado en tu cuenta. Para un apunte o un folleto no es un problema, pero piénsalo dos veces con documentos de identidad, contratos, historias clínicas o estados de cuenta.',
+        'Si el documento es confidencial, usa una opción que trabaje en tu propio equipo, como un programa de escritorio. Y si ya lo subiste a Drive, borra tanto el PDF como el documento de texto que se creó, y después vacía la papelera.',
+      ],
+    },
+    {
       title: 'Un flujo práctico para PDFs de varias páginas',
       steps: [
         'Convierte el PDF en imágenes con la herramienta PDF a Imágenes, en calidad Media o Alta y formato PNG (el texto queda más nítido y el OCR comete menos errores).',
@@ -60,6 +67,7 @@ const guide: Guide = {
       paragraphs: [
         'Si solo tienes que enviar, archivar o imprimir el documento, un PDF escaneado sirve perfectamente tal como está. Puedes unirlo con otros PDFs sin problema. Solo si pesa demasiado conviene prestarle atención a la resolución del escaneo: en la guía para reducir el peso de un PDF tienes opciones.',
       ],
+      guide: { slug: 'como-reducir-el-peso-de-un-pdf', label: 'Guía: cómo reducir el peso de un PDF' },
     },
   ],
   relatedTools: ['pdf-to-text', 'pdf-to-images'],
